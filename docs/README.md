@@ -9,10 +9,10 @@ użycia, diagramy UML, model danych, testy. Składamy ją na bieżąco, po kawa�
 | Folder | Dla kogo | Co tam jest |
 |---|---|---|
 | [`project/`](./project/) | zespół, prowadząca | zakres i stan prac, decyzje, podział pracy |
-| `design/` | zespół, prowadząca | dokumentacja techniczna zgodna z kodem: architektura, model danych, diagramy UML, testy (folder powstaje przy pierwszym pliku) |
-| [`agents/`](./agents/) | zespół i asystenci AI | zasady pracy: proces, kod, sprzęt Sentry, Git, research, dokumenty |
+| [`design/`](./design/) | zespół, prowadząca | dokumentacja techniczna zgodna z kodem: architektura, model danych, diagramy UML, testy |
+| [`agents/`](./agents/) | zespół i asystenci AI | zasady pracy: proces, kod, sprzęt Sentry, Git, dokumenty |
 | [`research/`](./research/) | zespół, prowadząca | log researchu i testów z werdyktami; opracowania `RRRR-MM-DD-<temat>.md` |
-| `archive/` | nikt na co dzień | zamknięte dokumenty, tylko historia, nie edytujemy (folder powstaje przy pierwszym pliku) |
+| [`labs/`](./labs/) | prowadząca | prace indywidualne z zajęć oddawane przez repo (ćwiczenie z Gita) |
 
 Zatwierdzone Karta Projektu i Scenariusze przypadków użycia to PDF-y poza repo (nie edytujemy). Ich streszczenie
 dla zespołu jest w [`docs/project/scope.md`](project/scope.md). Wejście dla asystentów AI i tabela „przed zmianą w pliku X przeczytaj Y”: [`AGENTS.md`](../AGENTS.md).
@@ -43,7 +43,7 @@ Diagram = źródło `.drawio` + eksport `.png` obok, ta sama nazwa (np. `diagram
 | Diagram klas | `diagrams/class` | modułami pakietu `smartguard/` |
 | Diagram sekwencji | `diagrams/sequence` | spięciem modułów w `main.py` |
 | Diagram stanów | `diagrams/state` | maszyną stanów (`State` w `smartguard/state_machine.py`) |
-| Diagram wdrożenia | `diagrams/deployment` | uruchomieniem: PC, kamera, ESP32, Telegram, n8n w Dockerze |
+| Diagram wdrożenia | `diagrams/deployment` | uruchomieniem: PC, kamera, ESP32, Telegram |
 | Architektura: moduły, przepływ, protokół PC ↔ ESP32 | `architecture.md` | spięciem modułów |
 | Testy: przypadki testowe | — ([`testy/przypadki_testowe.md`](../testy/przypadki_testowe.md), poza `design/`) | testami (DEV) |
 | Testy: nagranie demo, wyniki na nagraniach | `testing.md` | testami (DEV) |
@@ -59,5 +59,4 @@ gdy jego treść jest gotowa, a nie jako pusty szablon.
 | [`code.md`](./agents/code.md) | przed zmianą w kodzie Python: nazwy, struktura, ścieżki, konfiguracja |
 | [`hardware.md`](./agents/hardware.md) | przed pracą przy wieżyczce, ESP32, okablowaniu: złote zasady, protokół, BOM |
 | [`git.md`](./agents/git.md) | przed commitem, PR, issue: zasady Git i danych osobowych |
-| [`research.md`](./agents/research.md) | przed researchem i po sesji z AI: kiedy research, jak, co publiczne, co prywatne |
 | [`docs.md`](./agents/docs.md) | przed dopisaniem do `AGENTS.md`, [`README.md`](../README.md), `docs/**`: gdzie co zapisać, czego nie dodajemy, nazwy plików |

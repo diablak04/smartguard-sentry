@@ -21,13 +21,13 @@ strzelająca wodą + rozpoznawanie swój/wróg (IFF) po breloku BLE (ESP32). Pyt
 | Detekcja, strefa, potwierdzanie (UC-01) | `smartguard/capture.py`, `detector.py`, `zone.py`, `rules.py`, `calibrate.py`, `preview.py` | `docs/agents/code.md` | `docs/project/scope.md` § UC-01 Wykrywanie |
 | Zapis zdarzeń: SQLite + zdjęcia | `smartguard/events.py` | `docs/agents/code.md` § Pliki generowane | `docs/project/scope.md` § UC-01 → zapis; `docs/project/team.md` § Co kto komu przekazuje |
 | Alert na Telegram (UC-02) | `smartguard/notifier.py` (do napisania), `.env` | `docs/agents/code.md` § Konfiguracja | `docs/project/scope.md` § UC-02 |
-| Panel WWW, logowanie, fałszywy alarm (UC-03, UC-04, UC-07) | `smartguard/api.py` (do napisania) | `docs/agents/code.md` | `docs/project/scope.md` § UC-03, § UC-04 |
-| Maszyna stanów, spięcie modułów | `main.py` (wybór trybu), `smartguard/live.py`, `demo.py`, `state_machine.py` | `docs/agents/code.md` | `README.md` § Jak to działa |
+| Panel WWW, logowanie, fałszywy alarm (UC-03, UC-04, UC-07) | `smartguard/api.py` (do napisania) | `docs/agents/code.md` | `docs/project/scope.md` § UC-03, § UC-04; `docs/project/decisions.md` § D-05 (panel w api.py) |
+| Maszyna stanów, spięcie modułów | `main.py` (wybór trybu), `smartguard/live.py`, `web.py` (podgląd i sterowanie z telefonu), `demo.py`, `state_machine.py` | `docs/agents/code.md` | `README.md` § Jak to działa |
 | Wieżyczka, ESP32, IFF/BLE, okablowanie | `firmware/**`, `smartguard/turret.py`, `smartguard/ble_scanner.py` | `docs/agents/hardware.md` (+ `docs/agents/code.md` dla `*.py`) | `docs/project/decisions.md` § D-01 (skan BLE na ESP32); `docs/project/scope.md` § Sentry; `README.md` § ESP32 |
 | Dokumentacja na oddanie: architektura, ERD, UML, testy | `docs/design/**` | `docs/agents/docs.md` | `docs/README.md` § Dokumentacja na oddanie; `docs/project/scope.md` |
 | Instrukcje dla AI, dokumenty, notatki, zasady | `AGENTS.md`, `CLAUDE.md`, `README.md`, `docs/**` | `docs/agents/docs.md` | `docs/project/decisions.md` § D-03 (instrukcje dla AI) |
 | Commit, push, PR (jeden PR = jedna zmiana), issue | `.github/` | `docs/agents/git.md` | `docs/project/team.md` § Jak pracujemy |
-| Research, deep research, temat mógł być już rozważany | `docs/research/**` | `docs/agents/research.md` | `docs/research/README.md` (log) |
+| Research, deep research, temat mógł być już rozważany | `docs/research/**` | `docs/research/README.md` (zasady na górze) | `docs/research/README.md` (log) |
 | „Czemu tak, a nie inaczej?”, wybór technologii | — | — | `docs/project/decisions.md` (sprawdź, czy już nie rozstrzygnięte) |
 | Co dalej, stan prac, kto co robi | — | — | Kanban; `docs/project/scope.md`; `docs/project/team.md` |
 
@@ -44,7 +44,7 @@ Dane osobowe (RODO i zwykła przyzwoitość, bo repo czytają obcy):
 2. Bez kontaktów i sekretów: e-maile, telefony, tokeny, zawartość `.env`, prawdziwe MAC breloków, adresy kamer z hasłem.
 3. Bez ścieżek z nazwą użytkownika (`C:\Users\<ktoś>\...`).
 4. Bez zdjęć zdarzeń, nagrań testowych i bazy, bo widać na nich ludzi. Są poza gitem; gdzie leżą: `docs/agents/code.md` § Pliki generowane.
-5. Przed każdym commitem i PR: przejrzyj `git diff --cached` i puść czujnik nazwisk (`docs/agents/git.md` § Czujnik).
+5. Przed każdym commitem i PR: przejrzyj `git diff --cached`; kto ma czujnik nazwisk, puszcza go (`docs/agents/git.md` § Czujnik).
 6. Wyciek już w historii → zgłoś PO; nie poprawiaj go nowym commitem, bo historia i tak zostaje.
 
 ## Co publiczne, co prywatne
@@ -80,7 +80,7 @@ w Claude Code ten plik (`docs/project/decisions.md` § D-03).
 - Model `yolo11n.pt` (Nano), gotowy, nie trenujemy; tylko klasa `person` (0). Awaryjnie `yolo11s`, jeśli Nano gubi cele.
   Cel: 3–5 FPS na CPU, < 200 ms na klatkę.
 - ESP32 (Arduino C++ + `ESP32Servo`); skan BLE robi ESP32, nie PC (`docs/project/decisions.md` § D-01).
-- n8n (lokalnie w Dockerze) + bot Telegram. Baza: SQLite.
+- Alert: bot Telegram wywoływany prosto z Pythona (`requests`); n8n opcjonalnie, po rdzeniu. Baza: SQLite.
 
 ## Gdzie co jest
 - GitHub: https://github.com/diablak04/smartguard-sentry. Każdy klonuje, gdzie chce.
