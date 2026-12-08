@@ -1,90 +1,69 @@
 # SmartGuard: Sentry Edition
 
-System ochrony posesji: kamera wykrywa człowieka w chronionej strefie, zapisuje zdarzenie ze zdjęciem i wysyła
-je na telefon przez Telegram, bez fałszywych alarmów od zwierząt i wiatru. Zdarzenia przegląda się w panelu WWW.
+Ochrona posesji z kamerą: program wykrywa człowieka w wyznaczonej strefie, zapisuje zdjęcie i wysyła alert
+na Telegram. Dodatek Sentry: wieżyczka na ESP32 pryska wodą w intruza, a domownika poznaje po breloku Bluetooth.
 
-Rozszerzenie **Sentry**: wieżyczka Pan-Tilt na ESP32 celuje w intruza i strzela wodą, a domownika rozpoznaje po
-breloku BLE w kieszeni.
+Projekt zespołowy, Inżynieria Oprogramowania, Informatyka II rok.
 
-Projekt zespołowy na przedmiot Inżynieria Oprogramowania (Informatyka, rok II). Python, YOLO, OpenCV, FastAPI, SQLite.
+## Co już działa
 
-## Co robi system
+- wykrywanie człowieka w strefie (potwierdzenie na 3 klatkach),
+- wieżyczka: celowanie i strzał, z ESP32 albo w symulacji,
+- podgląd i sterowanie z telefonu.
 
-| Przypadek użycia | Co się dzieje |
-|---|---|
-| UC-01 Wykrywanie intruza | człowiek w strefie → zdarzenie w bazie + zdjęcie z ramkami |
-| UC-02 Alert | zdjęcie z godziną i strefą trafia na Telegram |
-| UC-03 Przegląd zdarzeń | panel WWW: lista od najnowszego, duże zdjęcie |
-| UC-04 Fałszywy alarm | oznaczenie zdarzenia + licznik |
-| UC-07 Logowanie | panel tylko po zalogowaniu |
-
-Co już działa, a czego jeszcze nie ma: [`docs/project/scope.md`](docs/project/scope.md).
+W trakcie: zapis zdarzeń, alert na Telegram, panel WWW z logowaniem. Stan: [`docs/project/scope.md`](docs/project/scope.md).
 
 ## Jak to działa
 
-```
-kamera / MP4 → capture → detector (YOLO) → zone + rules (strefa, 3 klatki) → events (SQLite + JPG)
-                                                                                 ├→ notifier → Telegram
-                                                                                 └→ api → panel WWW
-Sentry: rules (IFF) → state_machine → turret → ESP32 (serwa, pompka, laser)
-```
+Program bierze obraz z kamery i szuka na nim ludzi modelem YOLO. Jeśli ktoś stoi w strefie przez 3 klatki z rzędu,
+zapisuje zdarzenie ze zdjęciem w bazie SQLite, wysyła alert na Telegram i pokazuje zdarzenie w panelu WWW.
+Wieżyczka celuje wtedy w intruza, ale nie w domownika z brelokiem.
 
-Moduły są w pakiecie `smartguard/`; opis każdego jest w nagłówku jego pliku.
+## Technologie
 
-Dlaczego tak, a nie inaczej: [`docs/project/decisions.md`](docs/project/decisions.md).
+Python 3.13, YOLO (`ultralytics`, `yolo11n`), OpenCV, SQLite, FastAPI, Telegram Bot API; ESP32 (Arduino C++).
 
 ## Uruchomienie
 
-Wymagany Python 3.13. Sprzęt niepotrzebny: wieżyczka działa w trybie symulacji (SIM), wystarczy kamera.
-
-Instalacja (raz):
+Windows, Python 3.13, kamera (do `demo` niepotrzebna).
 
 ```bat
 py -3.13 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
-Uruchamianie (z aktywnym `.venv`, w folderze projektu):
+| Polecenie | Co robi |
+|---|---|
+| `python main.py demo` | przykładowy scenariusz bez kamery, na końcu wypisuje „Koniec scenariusza.” |
+| `python main.py calibrate` | zaznaczasz strefę myszką, `z` zapisuje, `r` czyści, `q` wychodzi |
+| `python main.py preview` | podgląd z kamery z ramkami wokół ludzi i zaznaczoną strefą |
+| `python main.py` | system na żywo, `s` przełącza swój/wróg, `m` wycisza, `q` wychodzi |
+| `python main.py web` | system na żywo z podglądem w przeglądarce telefonu pod adresem `http://<IP komputera>:8000` |
 
-```
-python main.py              system na żywo (to samo daje przycisk ▶ w VS Code)
-python main.py demo         bez kamery; „Koniec scenariusza.” = instalacja działa
-python main.py calibrate    wyznaczanie strefy chronionej
-python main.py preview      podgląd detekcji i strefy
-python main.py --help       lista trybów
-```
+## Testy
 
-Sterowanie w oknie (klawisze) opisuje nagłówek pliku danego trybu w `smartguard/`.
+`python main.py demo` oraz przypadki w [`testy/przypadki_testowe.md`](testy/przypadki_testowe.md).
 
-## Konfiguracja
+## Ustawienia
 
-- `config.json`: wspólne ustawienia (progi, czasy, kąty).
-- `config.local.json`: ustawienia twojego komputera, nadpisują wspólne (wzór: `config.local.example.json`).
-- `.env`: sekrety, np. token bota Telegram (wzór: `.env.example`).
+- `config.json`: wspólne (próg YOLO, liczba klatek, zakres serw),
+- `config.local.json`: twój komputer (kamera, strefa), nadpisuje wspólne; strefę zapisuje `calibrate`,
+- `.env`: tokeny i hasła.
 
-Dwa ostatnie są poza gitem.
+Dwa ostatnie są poza repo.
 
-## ESP32 i sprzęt Sentry
+## ESP32 i wieżyczka (opcjonalnie)
 
-Firmware jest w `firmware/` (Arduino C++). Wgrywanie, połączenia i protokół:
+Bez ESP32 program działa, polecenia wieżyczki idą do logu. Firmware: `firmware/`, podłączenie i wgrywanie:
 [`docs/agents/hardware.md`](docs/agents/hardware.md).
 
-⚠️ **Uwaga:** przed podłączeniem serw i pompki przeczytaj `docs/agents/hardware.md` § Złote zasady.
+## Zespół
 
-## Zespół i współpraca
+| GitHub | Rola | Zakres |
+|---|---|---|
+| `diablak04` | Product Owner | wykrywanie, wieżyczka |
+| `AxmBro` | Scrum Master | zapis zdarzeń, panel WWW |
+| `ChuckSus` | Developer | alert na Telegram |
 
-| GitHub | Rola |
-|---|---|
-| `diablak04` | Product Owner (PO) |
-| `AxmBro` | Scrum Master (SM) |
-| `ChuckSus` | Developer (DEV) |
-
-- Kto co robi, Kanban, Definicja Ukończenia: [`docs/project/team.md`](docs/project/team.md).
-- Zmiany przez gałąź i Pull Request z 1 approval: [`docs/agents/git.md`](docs/agents/git.md).
-- Konwencje kodu: [`docs/agents/code.md`](docs/agents/code.md). Jak pracujemy z asystentami AI: [`AGENTS.md`](AGENTS.md).
-- Repo jest publiczne: bez danych osobowych i sekretów (`AGENTS.md` § Repo jest publiczne).
-
-## Dokumentacja
-
-Mapa wszystkich dokumentów: [`docs/README.md`](docs/README.md). Karta projektu i Scenariusze przypadków użycia
-(zatwierdzone przez prowadzącą) są poza repo; ich streszczenie jest w `docs/project/scope.md`.
+Dokumentacja: [`docs/README.md`](docs/README.md).

@@ -1,8 +1,0 @@
-{
-  "camera": {
-    "main": 0
-  },
-  "esp32": {
-    "port": "auto"
-  }
-}

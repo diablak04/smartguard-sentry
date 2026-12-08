@@ -1,12 +1,7 @@
 # Decyzje techniczne
 
-SmartGuard to projekt zespołowy na Inżynierię Oprogramowania. Zakres wyznaczają zatwierdzona Karta Projektu
-i Scenariusze przypadków użycia; ich streszczenie i stan prac są w [`docs/project/scope.md`](scope.md). Tu zapisujemy decyzje podjęte
-**w ramach** karty: co wybraliśmy, dlaczego i co odrzuciliśmy. Dzięki temu każdy, także osoba spoza zespołu,
-zrozumie, skąd wziął się dany układ, bez czytania historii rozmów.
-
-- Odstępstwa **od** karty: `docs/project/scope.md` § Odstępstwa od karty. Bieżące zadania: Kanban.
-- Fakty w uzasadnieniach są sprawdzone (pomiar, test, kod); stan opisany w „Skutkach” ma datę wpisu.
+Decyzje techniczne podjęte **w ramach** karty projektu: co wybraliśmy, dlaczego i co odrzuciliśmy.
+Odstępstwa **od** karty: `docs/project/scope.md` § Odstępstwa od karty.
 
 **Jak dopisać:** nowy numer na końcu, najnowsza decyzja na dole, nad nagłówkiem stała kotwica `<a id="d-xx"></a>`
 (do linków `decisions.md#d-xx`). Starej decyzji nie kasujemy: gdy ją zmieniamy,
@@ -87,3 +82,23 @@ dopisujemy nową, a w starej ustawiamy status „zastąpiona przez D-xx”. Bez 
   w korzeniu, skrypty zarządzające typu `manage.py` w korzeniu); dokumentacja `argparse` (podkomendy, `add_subparsers()`).
   Ten sam wzorzec ma Django: `python manage.py runserver`.
 - **Skutki:** nowe narzędzie = moduł w `smartguard/` z `run()` + jeden wpis w `MODES` w `main.py`.
+
+<a id="d-05"></a>
+## D-05: Panel WWW w osobnym `smartguard/api.py`, nie w `web.py` (2026-12-08, SM)
+- **Status:** przyjęta
+- **Dotyczy:** UC-03 (lista zdarzeń), UC-04 (fałszywy alarm), UC-07 (logowanie); wymagania [6], [8], [16], [18].
+- **Problem:** `smartguard/web.py` (tryb `web`, PO) to już serwer FastAPI: podgląd z kamery i sterowanie wieżyczką.
+  Trzeba było rozstrzygnąć, czy panel zdarzeń dopisać tam, czy zrobić osobno.
+- **Decyzja:** osobny moduł `smartguard/api.py` (nazwa z karty § 7), uruchamiany `python main.py api`, na własnym
+  porcie z `config.json`. Czyta tylko bazę SQLite i zdjęcia z `data/`, więc działa bez kamery i YOLO.
+  Technologia według karty § 6.1:
+  - FastAPI zwraca dane zdarzeń jako JSON i jedną stronę HTML + CSS; JavaScript (`fetch`) pobiera listę i ją rysuje,
+    bez frameworków;
+  - logowanie HTTP Basic Auth (`fastapi.security.HTTPBasic`), login i hasło w `.env`; bez logowania strona,
+    dane i zdjęcia zwracają 401;
+  - zdjęcia przez endpoint za logowaniem, nie przez `StaticFiles` (ten pominąłby logowanie).
+- **Odrzucone:**
+  - panel w `web.py`: działałby tylko z włączoną kamerą i wieżyczką, a SM i PO zmienialiby ten sam plik;
+  - React / Vue: karta przewiduje stronę bez frameworków, a jedna lista tego nie potrzebuje.
+- **Skutki:** `web.py` zostaje podglądem Sentry. Dwa serwery nie kolidują, bo mają różne porty, a każdy uruchamia się
+  osobnym trybem.

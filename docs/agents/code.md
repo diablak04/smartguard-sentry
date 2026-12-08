@@ -22,15 +22,15 @@ Gdy liczba ma jednostkę, jednostka jest w nazwie: `fire_ms`, `cooldown_s`, `rss
 
 ```
 smartguard-sentry/
-├─ main.py                 jedyne wejście: python main.py [live | demo | calibrate | preview]
-├─ smartguard/             kod aplikacji (pakiet), w tym tryby live, demo, calibrate, preview
-├─ tests/                  testy pytest
-├─ testy/                  przypadki testowe w Markdown (nazwa z karty pracy)
+├─ main.py                 jedyne wejście: python main.py [live | web | demo | calibrate | preview]
+├─ smartguard/             kod aplikacji (pakiet), w tym tryby live, web, demo, calibrate, preview
+├─ tests/                  testy pytest (folder powstaje z pierwszym testem)
+├─ testy/                  przypadki testowe w Markdown (ścieżka z karty pracy)
 ├─ firmware/               szkice ESP32 (nazwa folderu = nazwa pliku .ino)
 ├─ docs/                   dokumentacja (mapa: docs/README.md)
 ├─ models/  logs/  data/   pliki generowane, poza gitem
 ├─ notes/, AGENTS.local.md prywatne notatki każdej osoby, poza gitem (podział opisuje AGENTS.md)
-└─ config.json, config.local.example.json, requirements.txt, .env.example, docker-compose.yml
+└─ config.json, requirements.txt
 ```
 
 - W korzeniu jest jeden skrypt, `main.py`, który tylko wybiera tryb; cała logika jest w `smartguard/`.

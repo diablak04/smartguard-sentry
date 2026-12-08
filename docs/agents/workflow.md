@@ -7,9 +7,7 @@
 Projekt jest na zaliczenie i do obrony, więc liczy się zrozumienie, nie tylko działający kod.
 - **Asystent tłumaczy, nie tylko pisze:** przy każdej zmianie krótko, prostym językiem, co zrobił i dlaczego tak,
   a nie inaczej. Autor PR umie wyjaśnić swoją zmianę bez asystenta.
-- **Najpierw własna próba, potem AI** jako wyjaśnienie, podpowiedź i przegląd. Badania na studentach: AI, które daje
-  gotowe rozwiązania do ćwiczeń, obniżało rozumienie i oceny, a podpowiedzi po własnej próbie pomagały
-  (Lehmann 2025, Bassner 2025, Kestin 2025; za opracowaniem researchu metod uczenia się z 2026-10-21) `[prawdopodobne]`.
+- **Najpierw własna próba, potem AI** jako wyjaśnienie, podpowiedź i przegląd.
 - **Proste i standardowe zamiast sprytnego:** biblioteka standardowa i biblioteki z `requirements.txt`, zwykłe funkcje
   i klasy, czytelne nazwy. Bez własnych frameworków, warstw „na zapas”, metaklas i sztuczek, których nie omawialiśmy
   na zajęciach. Kod ma czytać student II roku.
@@ -24,8 +22,6 @@ Projekt jest na zaliczenie i do obrony, więc liczy się zrozumienie, nie tylko 
   nie produkt firmy: brak procedury jest lepszy niż procedura, której nikt nie potrzebuje.
 - **Obiektywnie:** wniosek wynika z dowodu (kod, pomiar, źródło), nie z tego, co ktoś chce usłyszeć. Gdy propozycja
   użytkownika albo własna jest słabsza od innej, powiedz to i podaj powód.
-- **Bez skrajności:** korekta kierunku jest tak duża, jak problem. Za dużo plików → scal, nie zakazuj nowych;
-  za długi plik → zagęść, nie wprowadzaj licznika.
 - **Nie na siłę:** nowy plik, zasada, automat albo warstwa w kodzie tylko wtedy, gdy rozwiązuje problem, który już
   wystąpił albo na pewno wystąpi; na zapas nie.
 
@@ -39,19 +35,15 @@ Projekt jest na zaliczenie i do obrony, więc liczy się zrozumienie, nie tylko 
 
 ## Gotowe = dowód
 Samo „zrobione” nie wystarcza; gotowe jest to, co zostało sprawdzone.
-1. Przed kodem ustal, czym sprawdzisz wynik: uruchomienie (`python main.py` w trybie SIM, `python main.py demo`
-   bez kamery), nagranie demo, test albo liczba.
-2. Spisz skrajne przypadki w skali zadania (np. pusta strefa, brak kamery, brak sieci przy alercie).
-3. Sprawdź na prawdziwych danych i pokaż komendę z wynikiem, nie samo „działa”.
-4. Rozwiązanie ogólne, nie pod test: bez wartości wpisanych pod konkretny przypadek i bez luzowania testów.
-   Test wygląda na błędny → zgłoś.
-5. Czego nie sprawdzono, napisz wprost.
-6. Poprawka błędu: najpierw odtwórz błąd (komenda, nagranie, test, który pada), potem napraw i pokaż, że już nie występuje.
-7. Test sprawdza zachowanie widoczne dla użytkownika (zdarzenie w bazie, wysłany alert, stan maszyny), nie to, że
-   funkcja została wywołana ani jak wygląda kod: test „po kodzie” przepuszcza powrót tego samego błędu.
+1. Przed kodem ustal, czym sprawdzisz wynik (`python main.py demo`, nagranie, test) i jakie są skrajne przypadki
+   (pusta strefa, brak kamery, brak sieci przy alercie).
+2. Pokaż komendę z wynikiem, nie samo „działa”. Czego nie sprawdzono, napisz wprost.
+3. Rozwiązanie ogólne, nie pod test: bez wartości wpisanych pod konkretny przypadek i bez luzowania testów.
+4. Poprawka błędu: najpierw odtwórz błąd, potem napraw i pokaż, że już nie występuje. Test sprawdza to, co widzi
+   użytkownik (zdarzenie w bazie, wysłany alert, stan maszyny), a nie to, jak wygląda kod.
 
 ## Bezpiecznie
-- **Instalacje tylko za zgodą użytkownika:** przed `pip install`, pobraniem modelu albo Dockera napisz co, gdzie i ile
+- **Instalacje tylko za zgodą użytkownika:** przed `pip install` albo pobraniem modelu napisz co, gdzie i ile
   zajmie. Nowa biblioteka: `docs/agents/code.md` § Logi i zależności.
 - **Operacje niszczące tylko za zgodą:** `git reset --hard`, usuwanie plików, nadpisywanie cudzej pracy. Przed
   nadpisaniem albo usunięciem obejrzyj, co tam jest.
@@ -60,5 +52,4 @@ Samo „zrobione” nie wystarcza; gotowe jest to, co zostało sprawdzone.
 
 ## Podsumowanie na koniec pracy
 Krótko, w tej kolejności: **Zrobione** (co i gdzie) · **Sprawdzone** (komenda + wynik) · **Niesprawdzone** ·
-**Dalej** (co zostało, co czeka na decyzję). Wniosek wart zachowania zapisz według `docs/agents/docs.md` § Gdzie co zapisać;
-gdy użytkownik prosił o zapisanie czegoś, dopisz: „prośba → `plik` § sekcja” albo dlaczego nie zapisano.
+**Dalej** (co zostało, co czeka na decyzję). Wniosek wart zachowania zapisz według `docs/agents/docs.md` § Gdzie co zapisać.
