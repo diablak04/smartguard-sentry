@@ -11,7 +11,9 @@ Projekt zespołowy, Inżynieria Oprogramowania, Informatyka II rok.
 - wieżyczka: celowanie i strzał, z ESP32 albo w symulacji,
 - podgląd i sterowanie z telefonu.
 
-W trakcie: zapis zdarzeń, alert na Telegram, panel WWW z logowaniem. Stan: [`docs/project/scope.md`](docs/project/scope.md).
+Teraz implementujemy: wykrycie intruza, zapis zdarzenia i alert na Telegram
+([opis funkcjonalności](docs/design/feature-description.md)). Potem: panel WWW z logowaniem.
+Stan: [`docs/project/scope.md`](docs/project/scope.md).
 
 ## Jak to działa
 

@@ -9,7 +9,9 @@ Zasady:
 - **PDF-ów nie zmieniamy.** Odstępstwa → tabela na dole.
 - Numery w nawiasach `[5]` = wymagania z karty projektu.
 
-Stan: jest · częściowo · brak (sprawdzone w kodzie 11.11.2026).
+Fragment na prezentację 12.01.2027: UC-01 z zapisem zdarzenia + UC-02 ([`docs/design/feature-description.md`](../design/feature-description.md)).
+
+Stan: jest · częściowo · brak (sprawdzone w kodzie 8.12.2026).
 
 ## Rdzeń
 

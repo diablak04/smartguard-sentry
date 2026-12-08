@@ -44,6 +44,7 @@ Diagram = źródło `.drawio` + eksport `.png` obok, ta sama nazwa (np. `diagram
 | Diagram sekwencji | `diagrams/sequence` | spięciem modułów w `main.py` |
 | Diagram stanów | `diagrams/state` | maszyną stanów (`State` w `smartguard/state_machine.py`) |
 | Diagram wdrożenia | `diagrams/deployment` | uruchomieniem: PC, kamera, ESP32, Telegram |
+| Opis implementowanej funkcjonalności (zakres, technologie) | [`feature-description.md`](./design/feature-description.md) | wyborem fragmentu na zajęciach 8.12 |
 | Architektura: moduły, przepływ, protokół PC ↔ ESP32 | `architecture.md` | spięciem modułów |
 | Testy: przypadki testowe | — ([`testy/przypadki_testowe.md`](../testy/przypadki_testowe.md), poza `design/`) | testami (DEV) |
 | Testy: nagranie demo, wyniki na nagraniach | `testing.md` | testami (DEV) |
