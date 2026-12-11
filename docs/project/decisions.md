@@ -102,3 +102,36 @@ dopisujemy nową, a w starej ustawiamy status „zastąpiona przez D-xx”. Bez 
   - React / Vue: karta przewiduje stronę bez frameworków, a jedna lista tego nie potrzebuje.
 - **Skutki:** `web.py` zostaje podglądem Sentry. Dwa serwery nie kolidują, bo mają różne porty, a każdy uruchamia się
   osobnym trybem.
+
+<a id="d-06"></a>
+## D-06: Cały system na jednym komputerze, baza w pliku SQLite (2026-12-08, SM)
+- **Status:** przyjęta
+- **Dotyczy:** uruchomienie systemu i to, jak moduły dzielą się bazą (UC-01–04, UC-06, UC-07).
+- **Problem:** trzeba było ustalić, gdzie działają baza i panel i czy skrypt detekcji rozmawia z bazą przez HTTP.
+  System ma działać na pokazie, nie trafia do użytkowników.
+- **Decyzja:** wszystko działa na jednym komputerze, do którego są podpięte kamera i ESP32:
+  - baza to plik SQLite w `data/`, otwierany modułem `sqlite3` z biblioteki standardowej, bez serwera bazy;
+    tryb WAL (`PRAGMA journal_mode=WAL`), żeby panel mógł czytać, gdy detekcja zapisuje;
+  - `python main.py live` wykrywa i zapisuje zdarzenie (`smartguard/events.py`), a potem od razu woła
+    `smartguard/notifier.py`, który wysyła zdjęcie do API Telegrama i zmienia status zdarzenia na wysłane;
+    nieudana wysyłka zostawia status „niewysłany”;
+  - `python main.py api` (`docs/project/decisions.md` § D-05) czyta i zmienia tę samą bazę; strona odświeża listę
+    przez `fetch()` co kilka sekund;
+  - panel jest dostępny w sieci lokalnej (adres IP komputera i port z `config.json`); spoza niej działa tylko
+    Telegram, bo to komputer sam łączy się z serwerami Telegrama;
+  - podział ról: Telegram to podstawowy alert dla domownika (UC-02, rdzeń), a panel służy do przeglądu zdarzeń
+    i ustawień; do panelu jest jeden login (UC-07) dla instalatora i domownika, bez podziału na role;
+  - strefa i inne ustawienia z panelu (UC-06 [10], po rdzeniu): panel zapisuje je do `config.local.json` tą samą
+    funkcją `save_local()`, co dziś tryb `calibrate`, a detekcja co kilka sekund wczytuje je ponownie; po
+    przejściu strefy do panelu tryb `calibrate` przestaje być potrzebny, a `smartguard/zone.py` zostaje, bo
+    sprawdza, czy osoba jest w strefie.
+- **Odrzucone:**
+  - zapis zdarzeń przez HTTP do `api.py`: dodatkowy endpoint bez zysku, gdy oba procesy są na jednym komputerze;
+    ma sens dopiero wtedy, gdy detekcja przejdzie na inne urządzenie;
+  - serwer w chmurze z osobną bazą (np. VPS i PostgreSQL): instalacje, przesyłanie zdjęć przez sieć i sekrety na
+    obcym serwerze, a projekt nie idzie do użytkowników;
+  - strefa w osobnej tabeli bazy: drugi sposób zapisu ustawień obok `config.local.json`, który już istnieje;
+  - WebSocket do odświeżania listy: zdarzenia są rzadkie, odpytywanie co kilka sekund wystarcza;
+  - dostęp do panelu spoza sieci lokalnej (np. tunel): wymaga instalacji, na pokazie niepotrzebny.
+- **Skutki:** komputer musi być włączony, a procesy `live` i `api` uruchomione. Przeniesienie na inny komputer to
+  te same procesy na nowej maszynie, bez zmian w kodzie.
